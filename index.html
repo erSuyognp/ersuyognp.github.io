@@ -423,6 +423,9 @@ section{padding-block:clamp(4rem,9vw,7.5rem);position:relative}
 .paper .pt a:hover{color:var(--arc);border-color:var(--arc)}
 .paper .pd{margin:.7rem 0 0;color:var(--text-2);font-size:.97rem;line-height:1.65;max-width:72ch}
 @media(max-width:560px){.paper{grid-template-columns:1fr;gap:.5rem}}
+.item-gallery.duo{grid-template-columns:repeat(2,minmax(0,240px))}
+.project .award-figs{margin-top:1.4rem}
+.project .award-cap{margin:.7rem 0 0;color:var(--mute);line-height:1.7}
 
 /* ---------- skills ---------- */
 .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.2rem}
@@ -727,6 +730,11 @@ footer span{color:var(--arc)}
           <li>Programmed automatic parachute deployment, triggered by freefall detection.</li>
         </ul>
         <div class="tags"><span>Arduino</span><span>IMU</span><span>Sensor fusion</span><span>PCB</span></div>
+        <div class="item-gallery duo">
+          <a class="shot" href="rocket-airframe.jpg" target="_blank" rel="noopener"><img src="rocket-airframe.jpg" alt="Holding the finished rocket, with motor mount parts on the floor." loading="lazy"></a>
+          <a class="shot" href="rocket-camp-avionics.webp" target="_blank" rel="noopener"><img src="rocket-camp-avionics.webp" alt="Explaining the avionics breadboard in the Rocket Science Camp 2022 video." loading="lazy"></a>
+        </div>
+        <p class="item-cap">The rocket, and the avionics breadboard from our Rocket Science Camp 2022 video.</p>
       </div>
     </div>
   </div>
@@ -1038,6 +1046,11 @@ footer span{color:var(--arc)}
         <div class="role">★ HopHacks 2026 · Winner</div>
         <p>A multiplayer Iron Man flight game rendered over the real JHU Homewood campus in CesiumJS with Google Photorealistic 3D Tiles. You fly the suit with full six-axis controls — thrust and brake, yaw, climb and dive, barrel rolls, and boost — while real buildings and terrain stop the suit cold and a <b>PULL UP</b> warning flashes below ~45&nbsp;m. Let go of everything and it hovers in place.</p>
         <p>Multiplayer runs on <b>SpacetimeDB</b>, the track it was built for: each pilot's state lives in one shared <code>player_state</code> table that the server broadcasts to every other client, so you can switch cameras between pilots sharing the same sky. Optional layers stack on top — a JARVIS voice through ElevenLabs, natural-language flight commands routed through Grok, and a reinforcement-learning "Sentinel" drone mission.</p>
+        <div class="award-figs">
+          <a class="shot" href="ironglove-hophacks-demo.jpg" target="_blank" rel="noopener"><img src="ironglove-hophacks-demo.jpg" alt="Demoing Iron Glove on stage, wearing the glove, with the game on the projector screen." loading="lazy"></a>
+          <a class="shot" href="ironglove-hophacks-award.jpg" target="_blank" rel="noopener"><img src="ironglove-hophacks-award.jpg" alt="HopHacks closing slide: Iron Glove, Best Use of SpacetimeDB, 1st Place." loading="lazy"></a>
+        </div>
+        <p class="award-cap">Demoing the glove on stage at HopHacks, and the result: Best Use of SpacetimeDB, 1st Place.</p>
         <div class="tags"><span>JavaScript</span><span>CesiumJS</span><span>Google 3D Tiles</span><span>SpacetimeDB</span><span>Vite</span><span>ElevenLabs</span></div>
         <a class="plink" href="https://github.com/erSuyognp/Iron-Glove" target="_blank" rel="noopener">View on GitHub</a>
       </div>
@@ -1411,7 +1424,7 @@ footer span{color:var(--arc)}
     </div>
 
     <div class="tl-group mono rv">Hackathons</div>
-    <p class="more-note">Six more from fall 2026. Jirani, Iron Glove, SpeedMart, and Buddy have full write-ups above.</p>
+    <p class="more-note">Five more from fall 2026. Jirani, Iron Glove, SpeedMart, and Buddy have full write-ups above.</p>
     <div class="mini-grid">
       <article class="mini panel rv">
         <div class="mhead"><span>HackPrinceton Fall 2026 · CoStar track</span><span>Nov 2026</span></div>
@@ -1440,12 +1453,6 @@ footer span{color:var(--arc)}
         <p>A system that keeps a restaurant's electricity peak under a cap without stopping service. I built the backend: the runtime clock, the API, the Convex store, and the ESP32 bridge. It also includes Fetch.ai context agents for weather, prices, and events. Claude picks among engine evaluated options only when no in rules move holds the cap.</p>
         <div class="tags"><span>FastAPI</span><span>Fetch.ai</span><span>Convex</span><span>ESP32</span><span>Claude API</span></div>
         <a class="plink" href="https://github.com/erSuyognp/WattWise" target="_blank" rel="noopener">View on GitHub</a>
-      </article>
-      <article class="mini panel rv">
-        <div class="mhead"><span>MHacks 2026</span><span>Oct 2026</span></div>
-        <h3>Crop Doctor</h3>
-        <p>A field sensor and camera node that diagnoses plant disease. It calls the farmer with a voice diagnosis.</p>
-        <div class="tags"><span>Sensor node</span><span>Camera</span><span>Voice diagnosis</span></div>
       </article>
       <article class="mini panel rv">
         <div class="mhead"><span>Amazon Developer Hackathon</span><span>Oct 2026</span></div>
