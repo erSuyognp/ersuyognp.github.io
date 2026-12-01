@@ -410,6 +410,19 @@ section{padding-block:clamp(4rem,9vw,7.5rem);position:relative}
 .mini p{margin:.7rem 0 0;color:var(--text-2);font-size:.95rem;line-height:1.62;flex:1 0 auto}
 .mini .plink{margin-top:1.1rem;align-self:flex-start}
 .skillcol .tags{margin-top:1rem;padding-top:1rem;border-top:1px solid var(--line)}
+.papers{margin-top:2.6rem}
+.papers>.mono{color:var(--gold);display:block}
+.papers .more-note{margin:.7rem 0 0}
+.plist{list-style:none;margin:1.2rem 0 0;padding:0;border-top:1px solid var(--line)}
+.paper{display:grid;grid-template-columns:92px 1fr;gap:1.5rem;padding-block:1.6rem;border-bottom:1px solid var(--line);align-items:start;transition:background .25s}
+.paper:hover{background:linear-gradient(90deg,rgba(63,224,255,.05),transparent 60%)}
+.paper .n{font-family:var(--display);font-size:2.4rem;font-weight:300;color:var(--arc);line-height:.9;text-shadow:0 0 20px var(--arc-glow)}
+.paper .ptag{color:var(--gold);display:block;font-size:.58rem;margin-bottom:.55rem}
+.paper .pt{margin:0;font-size:clamp(1rem,1.8vw,1.15rem);line-height:1.45}
+.paper .pt a{text-decoration:none;border-bottom:1px solid var(--line-2);transition:color .2s,border-color .2s}
+.paper .pt a:hover{color:var(--arc);border-color:var(--arc)}
+.paper .pd{margin:.7rem 0 0;color:var(--text-2);font-size:.97rem;line-height:1.65;max-width:72ch}
+@media(max-width:560px){.paper{grid-template-columns:1fr;gap:.5rem}}
 
 /* ---------- skills ---------- */
 .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.2rem}
@@ -626,6 +639,7 @@ footer span{color:var(--arc)}
           <li>Reran earlier experiments with 5 random seeds. The safety checks were consistent. Trained balance policies varied widely, from 0 to 176 N push tolerance.</li>
         </ul>
         <div class="tags"><span>Unitree G1</span><span>SmolVLA</span><span>Fall prediction</span><span>Safety layer</span></div>
+        <a class="plink" href="#papers">Read the four papers</a>
       </div>
     </div>
 
@@ -641,6 +655,7 @@ footer span{color:var(--arc)}
           <li>Most failures came from dropping or misplacing the object, not from grasping it.</li>
         </ul>
         <div class="tags"><span>NVIDIA GR00T</span><span>Self learning loop</span><span>Humanoid</span></div>
+        <a class="plink" href="#papers">Read the paper</a>
       </div>
     </div>
 
@@ -743,6 +758,53 @@ footer span{color:var(--arc)}
         <span class="authors">I. Singh, D. C. Ealapolu, K. Upreti, <b>S. Neupane</b>, and M. B. J. Wijesundara</span>
         <small>Co-author · Proc. 6th Int. Conf. Artificial Intelligence, Robotics and Control (AIRC), 2025 · pp. 186 to 193 · <a class="doi" href="https://doi.org/10.1109/AIRC64931.2025.11077507" target="_blank" rel="noopener">doi:10.1109/AIRC64931.2025.11077507</a></small></p>
     </div>
+  </div>
+
+  <div class="papers rv" id="papers">
+    <span class="mono">// Working papers · November 2026 · not peer reviewed</span>
+    <p class="more-note">Five papers from my humanoid safety and learning work. Read them in this order.</p>
+    <ol class="plist">
+      <li class="paper">
+        <div class="n">1</div>
+        <div>
+          <span class="mono ptag">Paper 04 · Start here · 5 pages</span>
+          <p class="pt"><a href="04_Multi_Seed_Reproducibility.pdf" target="_blank" rel="noopener">Which results hold across seeds? A Multi-Seed Audit of Learned Safety Critics, Balance Policies and a Scaled Humanoid Twin</a></p>
+          <p class="pd">This paper comes first. It decides which earlier numbers can be trusted. The safety critic repeats, with overlap 0.92 across five seeds. The learned balance policy does not. Under one recipe it ranges from 0 to 176 N. The PhysX gait policy fails in MuJoCo for every seed, so that failure is a real gap. After this paper I quote the critic and the gait failure. I report the balance policy only as a range.</p>
+        </div>
+      </li>
+      <li class="paper">
+        <div class="n">2</div>
+        <div>
+          <span class="mono ptag">Paper 03 · The closed branch · 6 pages</span>
+          <p class="pt"><a href="03_Bounded_Adversary_Critic.pdf" target="_blank" rel="noopener">Bounding the Adversary by What You Measure: A Negative Result on Robust Safety Critics for Sim-to-Sim Transfer</a></p>
+          <p class="pd">This is the closed branch. It asks whether training the critic against an adversary can fix the gap. The adversary is sized to the measured difference between PhysX and MuJoCo. The answer is no. The adversary makes the certificate more honest at home and still wrong under the drive change. A larger bound only makes the filter refuse more of the task. I stopped enlarging that adversary.</p>
+        </div>
+      </li>
+      <li class="paper">
+        <div class="n">3</div>
+        <div>
+          <span class="mono ptag">Paper 02 · The method I keep · 7 pages</span>
+          <p class="pt"><a href="02_VLA_Safety_Residual.pdf" target="_blank" rel="noopener">A Safety Filter Is Only as Good as Its Model: Target-Calibrated Residuals for Protecting a Chunking VLA from Sim-to-Sim Mismatch</a></p>
+          <p class="pd">This is the method I keep. It puts the robustness on the model the filter actually uses. A small residual is fit on about 80 seconds of data from the target simulator. A conservative fallback backs it up. Together they keep the chunking policy inside the safe set without banning the reach. Paper 03 already points to this result.</p>
+        </div>
+      </li>
+      <li class="paper">
+        <div class="n">4</div>
+        <div>
+          <span class="mono ptag">Paper 01 · The monitor · 8 pages</span>
+          <p class="pt"><a href="01_Safety_World_Model.pdf" target="_blank" rel="noopener">When a certificate is incorrect: can a safety world model anticipate a humanoid's fall?</a></p>
+          <p class="pd">This is the monitor for the cases the shield cannot see. For slow sagittal pushes the capture point certificate still warns in time. A learned monitor only adds false alerts there. The learned world model is for where that certificate is blind. One case is a few milliseconds of latency. The other is gait, where it warns earlier than a tilt threshold. It watches. It does not replace the filter from paper 02.</p>
+        </div>
+      </li>
+      <li class="paper">
+        <div class="n">5</div>
+        <div>
+          <span class="mono ptag">Paper 05 · The last step · 7 pages</span>
+          <p class="pt"><a href="05_Physical_General_Intelligence.pdf" target="_blank" rel="noopener">Towards a Self-Improving Humanoid: Initial Stages of an Open-Ended G1 Playground, from Symbolic Skill Formation to a 15% Performance Ceiling in VLA Loco-Manipulation</a></p>
+          <p class="pd">This is the last step, and it has not started for real. The symbolic apartment shows the goal and skill loop can run. The GR00T result shows why the body is not ready for that loop. Fine tuning reaches about 15% on pick, walk, place. Then it stalls in carrying and putting down. The next body experiment is a residual controller on that carry and place stage. It uses the same idea as paper 02. The mind connects only after that skill exists.</p>
+        </div>
+      </li>
+    </ol>
   </div>
 </section>
 
