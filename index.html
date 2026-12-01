@@ -366,6 +366,51 @@ section{padding-block:clamp(4rem,9vw,7.5rem);position:relative}
 .pfig svg{width:100%;height:auto;display:block}
 .pfig .cap{font-family:var(--mono);font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);text-align:center;line-height:1.7}
 
+/* ---------- CV sync: profile band, timeline groups, citations, honors, compact cards ---------- */
+.profile{padding-block:clamp(2.5rem,6vw,4.5rem) 0}
+.profile-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:1.5rem;align-items:stretch}
+@media(max-width:900px){.profile-grid{grid-template-columns:1fr}}
+.pcard{padding:clamp(1.4rem,3vw,2.1rem);display:flex;flex-direction:column;min-width:0}
+.pcard>.mono{color:var(--arc);display:block;margin-bottom:1rem}
+.pcard h2{font-size:clamp(1.15rem,2.4vw,1.45rem);font-weight:600;text-transform:uppercase;letter-spacing:.02em}
+.pcard .org{margin-bottom:0;line-height:1.7}
+.interests{margin:auto 0;padding-block:.6rem;font-size:clamp(1.15rem,2.1vw,1.5rem);font-weight:300;line-height:1.5;color:var(--text-2)}
+.interests b{font-weight:500;color:var(--text)}
+.pcard .specs{margin-top:1.3rem}
+.specs.fill{display:flex;flex-wrap:wrap}
+.specs.fill>div{flex:1 1 110px}
+.pcard>.mono.cw{color:var(--mute);margin:1.4rem 0 0;font-size:.58rem}
+.pcard .tags{margin-top:.7rem}
+.tl-group{color:var(--gold);display:flex;align-items:center;gap:.9rem;margin:0 0 1.1rem}
+.tl-group::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--gold-dim),transparent)}
+.item+.tl-group,.mini-grid+.tl-group{margin-top:2.6rem}
+.item .plink{margin-top:1.1rem}
+.authors{display:block;font-size:.92rem;line-height:1.5;color:var(--text-2);margin-top:.5rem}
+.authors b{color:var(--text);font-weight:600}
+.pub small{line-height:1.9}
+.pub small .lead{font-style:normal;color:var(--gold)}
+.pub small .doi{text-transform:none;letter-spacing:.02em;word-break:break-all}
+.honors{margin-top:2rem}
+.honors>.mono{color:var(--mute);display:block;padding-bottom:.9rem;border-bottom:1px solid var(--line)}
+.honor{display:grid;grid-template-columns:130px 1fr;gap:1.5rem;padding-block:1.05rem;border-bottom:1px solid var(--line);align-items:baseline;transition:background .25s}
+.honor:hover{background:linear-gradient(90deg,rgba(245,185,66,.05),transparent 60%)}
+.honor .yr{font-family:var(--display);font-size:1.15rem;font-weight:600;color:var(--gold);white-space:nowrap}
+.honor p{margin:0;color:var(--text-2)}
+.honor p b{color:var(--text);font-weight:500;margin-right:.3rem}
+.honor a{color:var(--text);text-decoration:none;border-bottom:1px solid var(--gold-dim)}
+.honor a:hover{color:var(--gold)}
+@media(max-width:560px){.honor{grid-template-columns:1fr;gap:.2rem}}
+.more{margin-top:2.6rem}
+.more-note{color:var(--mute);font-size:.92rem;margin:-.4rem 0 1.2rem}
+.mini-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:1.2rem}
+.mini{padding:1.25rem 1.4rem 1.5rem;display:flex;flex-direction:column;min-width:0}
+.mhead{display:flex;justify-content:space-between;gap:1rem;font-family:var(--mono);font-size:.56rem;letter-spacing:.16em;text-transform:uppercase;color:var(--arc);padding-bottom:.75rem;border-bottom:1px solid var(--line);line-height:1.6}
+.mhead span:last-child{color:var(--mute);white-space:nowrap}
+.mini h3{font-size:1.2rem;font-weight:600;text-transform:uppercase;letter-spacing:.02em;margin-top:1rem}
+.mini p{margin:.7rem 0 0;color:var(--text-2);font-size:.95rem;line-height:1.62;flex:1 0 auto}
+.mini .plink{margin-top:1.1rem;align-self:flex-start}
+.skillcol .tags{margin-top:1rem;padding-top:1rem;border-top:1px solid var(--line)}
+
 /* ---------- skills ---------- */
 .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.2rem}
 .skillcol{padding:1.4rem 1.4rem 1.6rem}
@@ -449,12 +494,12 @@ footer span{color:var(--arc)}
       <p class="lede">I work in <b>soft robotics</b> and build the electronics that bring hardware to life: embedded firmware, PCBs, FPGA logic, and control systems for robots that move and think on their own.</p>
       <div class="facts">
         <span>BSEE Honors · CS Minor · Class of 2027</span>
-        <span>GPA 3.67</span>
+        <span>GPA 3.58</span>
         <span>Arlington, TX</span>
       </div>
       <div class="hero-cta">
         <span class="glow"><a class="btn solid" href="#contact">Initiate contact</a></span>
-        <a class="btn ghost" href="Suyog_Neupane_Resume.pdf">Download resume</a>
+        <a class="btn ghost" href="Suyog_Neupane_CV.pdf">Download CV</a>
       </div>
     </div>
 
@@ -465,16 +510,16 @@ footer span{color:var(--arc)}
         <div class="ring r3" aria-hidden="true"></div>
         <div class="ring r4" aria-hidden="true"></div>
         <div class="ticks" aria-hidden="true"></div>
-        <div class="hud-tag tl" aria-hidden="true">Rookie 23 // 23 DOF humanoid</div>
+        <div class="hud-tag tl" aria-hidden="true">Rookie 23 // 23 DoF humanoid</div>
         <div class="hud-tag br" aria-hidden="true">CAD rev D · drag to orbit</div>
-        <div class="r3d" id="r3d" role="img" aria-label="Rotating 3D CAD model of Rookie 23, a 23 DOF humanoid robot.">
+        <div class="r3d" id="r3d" role="img" aria-label="Rotating 3D CAD model of Rookie 23, a 23 DoF humanoid robot.">
           <canvas id="r3d-canvas"></canvas>
           <p class="r3d-msg" id="r3d-msg">Loading Rookie 23</p>
         </div>
       </div>
       <div class="telemetry">
         <div>Height<b>1015 mm</b></div>
-        <div>Joints<b>23 DOF</b></div>
+        <div>Joints<b>23 DoF</b></div>
         <div>Parts BOM<b>$1,739</b></div>
       </div>
     </div>
@@ -482,8 +527,8 @@ footer span{color:var(--arc)}
 
   <div class="ticker" aria-hidden="true">
     <ul>
-      <li>Soft robotics</li><li>Embedded C++</li><li>ROS2 / NAV2</li><li>SystemVerilog</li><li>3× IEEE co-author</li><li>NAI GenSpiration Prize · 1st place</li><li>HopHacks 2026 winner</li><li>Mars Rover Rally · 4th</li><li>KiCad / PCB milling</li><li>MATLAB / Simulink</li><li>BLE GATT</li><li>CUDA / Jetson</li>
-      <li>Soft robotics</li><li>Embedded C++</li><li>ROS2 / NAV2</li><li>SystemVerilog</li><li>3× IEEE co-author</li><li>NAI GenSpiration Prize · 1st place</li><li>HopHacks 2026 winner</li><li>Mars Rover Rally · 4th</li><li>KiCad / PCB milling</li><li>MATLAB / Simulink</li><li>BLE GATT</li><li>CUDA / Jetson</li>
+      <li>Robotic actuation</li><li>Embedded control</li><li>Wearable and legged robotics</li><li>Sim to real transfer</li><li>Reinforcement learning</li><li>3× IEEE papers · 2 first author</li><li>NAI GenSpiration Prize · $5,000</li><li>HopHacks 2026 winner</li><li>Mars Rover Rally · 4th internationally</li><li>STM32 / ESP32 / FPGA</li><li>MuJoCo / Isaac Lab</li><li>ROS2 / NAV2</li>
+      <li>Robotic actuation</li><li>Embedded control</li><li>Wearable and legged robotics</li><li>Sim to real transfer</li><li>Reinforcement learning</li><li>3× IEEE papers · 2 first author</li><li>NAI GenSpiration Prize · $5,000</li><li>HopHacks 2026 winner</li><li>Mars Rover Rally · 4th internationally</li><li>STM32 / ESP32 / FPGA</li><li>MuJoCo / Isaac Lab</li><li>ROS2 / NAV2</li>
     </ul>
   </div>
 </header>
@@ -491,7 +536,7 @@ footer span{color:var(--arc)}
 <div class="stats">
   <div class="wrap">
     <div class="grid">
-      <div class="stat rv"><b><i data-count="3">0</i><em>papers</em></b><span>IEEE publications · co-author</span></div>
+      <div class="stat rv"><b><i data-count="3">0</i><em>papers</em></b><span>IEEE publications · 2 as first author</span></div>
       <div class="stat rv"><b>$<i data-count="8">0</i><em>K</em></b><span>National competition prizes</span></div>
       <div class="stat rv"><b><i data-count="2">0</i><em>DoF</em></b><span>Wrist motion from one actuator</span></div>
       <div class="stat rv"><b><i data-count="17">0</i><em>cycles</em></b><span>FPGA tick-to-trade · ~90 ns</span></div>
@@ -500,6 +545,27 @@ footer span{color:var(--arc)}
 </div>
 
 <main>
+
+<section class="wrap profile" aria-label="Research interests and education">
+  <div class="profile-grid">
+    <div class="pcard panel rv">
+      <span class="mono">// Research interests</span>
+      <p class="interests"><b>Robotic actuation</b>, <b>embedded control</b>, <b>wearable and legged robotics</b>, <b>sim to real transfer</b>, and <b>reinforcement learning</b> for physical systems.</p>
+    </div>
+    <div class="pcard panel rv">
+      <span class="mono">// Education</span>
+      <h2>The University of Texas at Arlington</h2>
+      <div class="org">B.S. in Electrical Engineering (Honors), Minor in Computer Science · Expected May 2027 · Arlington, TX</div>
+      <div class="specs fill">
+        <div><b>3.58</b><span>GPA out of 4.00</span></div>
+        <div><b>~$100K</b><span>Merit scholarships</span></div>
+        <div><b>May 2027</b><span>Expected graduation</span></div>
+      </div>
+      <span class="mono cw">Relevant coursework</span>
+      <div class="tags"><span>Control Systems</span><span>Embedded Microcontroller Systems</span><span>Introduction to Unmanned Vehicle Systems</span><span>Electronics I</span><span>Digital Circuits</span><span>Circuit Analysis II</span><span>Algorithms and Data Structures</span><span>Senior Design</span></div>
+    </div>
+  </div>
+</section>
 
 <section id="work" class="wrap">
   <div class="sec-head rv">
@@ -510,16 +576,19 @@ footer span{color:var(--arc)}
   </div>
 
   <div class="timeline">
+    <div class="tl-group mono rv">Research experience</div>
+
     <div class="item panel rv">
-      <div class="when">02/2024 — <span class="now">Active</span></div>
+      <div class="when">02/2024 <span class="now">Active</span></div>
       <div>
-        <h3>Research Assistant</h3>
-        <div class="org">UT Arlington Research Institute (UTARI)</div>
+        <h3>Undergraduate Research Assistant</h3>
+        <div class="org">UT Arlington Research Institute (UTARI) · Biomedical Group · Advisor: Dr. I. Singh · Fort Worth, TX</div>
         <ul>
-          <li>Research soft robotic systems for upper-body motion assistance and rehabilitation.</li>
-          <li>Wrote embedded C++ for precise finger, wrist, and hand control.</li>
-          <li>Designed, modeled, and tested soft pneumatic wrist exoskeletons in MATLAB/Simulink.</li>
-          <li>Co-authored three IEEE papers on design, control, and learning-based assistance.</li>
+          <li>Designed the control algorithm for a novel two DoF soft pneumatic wrist exoskeleton. It was recognized with the 2026 NAI GenSpiration Prize.</li>
+          <li>Designed, modeled, and tested soft pneumatic wrist exoskeletons in MATLAB/Simulink. They reach 55° of wrist range of motion across multiple operating conditions.</li>
+          <li>Developed embedded C++ control for finger, wrist, and hand motion assistance. Tracking accuracy is roughly 95%.</li>
+          <li>Built an experimental data driven angular velocity controller. Published as first author at IEEE AIRC 2025.</li>
+          <li>Built embedded control for an MEG compatible vibrotactile therapy glove. It delivered frequency accurate stimulation, measured at 20.0 Hz and 30.5 Hz. It showed zero magnetic artifacts across 2 pediatric participants.</li>
         </ul>
         <div class="tags"><span>C++</span><span>MATLAB/Simulink</span><span>Soft robotics</span><span>Control systems</span></div>
         <a class="press" href="https://www.cbsnews.com/texas/video/ut-arlington-research-institute-a-hidden-gem-solving-real-world-problems/" target="_blank" rel="noopener">
@@ -530,13 +599,76 @@ footer span{color:var(--arc)}
     </div>
 
     <div class="item panel rv">
-      <div class="when">02/2024 — 01/2025</div>
+      <div class="when">05/2026 <span class="now">Active</span></div>
       <div>
-        <h3>Autonomous Navigation, AutonoBots_UTA</h3>
-        <div class="org">Robotics Club · The Boring Company Competition</div>
+        <h3>Dynamically similar humanoid twins for sim to real transfer</h3>
+        <div class="org">Rookie Lab · Independent research · Arlington, TX</div>
         <ul>
-          <li>Built the navigation stack for a Clearpath Jackal using ROS2, NAV2, and RViz.</li>
-          <li>Accelerated YOLO inference on a Jetson Nano with CUDA and distributed computing.</li>
+          <li>Built a 1/3 scale, Froude scaled twin of the Unitree G1 in Isaac Lab (PhysX). Its push recovery thresholds match the full size robot within 0.6% in all three directions.</li>
+          <li>A G1 walking policy drove the twin through a scale adapter. It had zero falls and matching gait metrics.</li>
+          <li>Showed that simulator choice outweighs scale. Scaling changed push thresholds by under 2%. Moving from PhysX to MuJoCo shifted them by 9%. It also took the walking policy from 0% to 100% falls.</li>
+          <li>Trained PPO balance policies (Stable Baselines3) on randomized bipeds in MuJoCo, with Froude normalized observations. Adding joint limit randomization raised the forward push threshold from 93 N to 168 N. That is on 20 held out bodies, over the stiff baseline.</li>
+          <li>Wrote an automated simulation pipeline that sweeps motors, belt ratios, and rope capstan reductions. Each design runs MuJoCo leg tests: squat, hold, drop, jump. It must clear fixed pass gates before any hardware is bought.</li>
+        </ul>
+        <div class="tags"><span>Isaac Lab</span><span>MuJoCo</span><span>Unitree G1</span><span>PPO</span><span>Stable Baselines3</span></div>
+      </div>
+    </div>
+
+    <div class="item panel rv">
+      <div class="when">08/2026 <span class="now">Active</span></div>
+      <div>
+        <h3>Keeping humanoid robots safe when simulators disagree</h3>
+        <div class="org">Rookie Lab · Independent research · Arlington, TX</div>
+        <ul>
+          <li>Built a learned fall predictor for the Unitree G1. It warns about half a second before a fall. It caught every fall caused by control delay, where the standard balance rule missed about 16%.</li>
+          <li>Added a safety layer to a robot AI model (SmolVLA). With it, the model stays safe in a simulator it was not trained in. Unsafe commands dropped about 10×. The layer steps in on only about 1 in 17 control steps.</li>
+          <li>Tested whether training safety checks against worst case simulator differences makes them transfer better. It did not. The result showed where to focus next.</li>
+          <li>Reran earlier experiments with 5 random seeds. The safety checks were consistent. Trained balance policies varied widely, from 0 to 176 N push tolerance.</li>
+        </ul>
+        <div class="tags"><span>Unitree G1</span><span>SmolVLA</span><span>Fall prediction</span><span>Safety layer</span></div>
+      </div>
+    </div>
+
+    <div class="item panel rv">
+      <div class="when">10/2026 <span class="now">Active</span></div>
+      <div>
+        <h3>A humanoid robot that picks its own goals and teaches itself new skills</h3>
+        <div class="org">Physical General Intelligence Playground · Independent research · Arlington, TX</div>
+        <ul>
+          <li>Built a self learning loop. The robot chooses what to practice and combines skills into bigger ones.</li>
+          <li>In a simulated home it built over 50 combined skills. Success on tasks it never trained on went from 11% to 100%.</li>
+          <li>Fine-tuned NVIDIA's GR00T robot model to pick up an object, walk, and place it. Success rose from 0% to 15%.</li>
+          <li>Most failures came from dropping or misplacing the object, not from grasping it.</li>
+        </ul>
+        <div class="tags"><span>NVIDIA GR00T</span><span>Self learning loop</span><span>Humanoid</span></div>
+      </div>
+    </div>
+
+    <div class="tl-group mono rv">Engineering experience</div>
+
+    <div class="item panel rv">
+      <div class="when">08/2026 <span class="now">Active</span></div>
+      <div>
+        <h3>Electrical Engineering Team Lead, Autonomous Roof Inspection Drone</h3>
+        <div class="org">Senior Design · Sponsored by State Farm · Arlington, TX</div>
+        <ul>
+          <li>Lead the EE side of an EE and CS team. We are building an autonomous Holybro X650 drone (Pixhawk 6X, ArduPilot, SIYI gimbal).</li>
+          <li>The drone captures perpendicular roof images for an AI damage detection model. The model targets at least 85% held out accuracy.</li>
+          <li>Own the schedule, bill of materials, and roughly $3,000 hardware budget. Develop autonomous gimbal camera control.</li>
+        </ul>
+        <div class="tags"><span>Holybro X650</span><span>Pixhawk 6X</span><span>ArduPilot</span><span>SIYI gimbal</span></div>
+        <a class="plink" href="#drone">See the build and flight video</a>
+      </div>
+    </div>
+
+    <div class="item panel rv">
+      <div class="when">02/2024 to 01/2025</div>
+      <div>
+        <h3>Robotics Engineer</h3>
+        <div class="org">AutonoBots UTA · The Boring Company competition · Arlington, TX</div>
+        <ul>
+          <li>Built a navigation system for The Boring Company competition with ROS2, NAV2, and RViz on a Clearpath Jackal.</li>
+          <li>Accelerated YOLO inference on a Jetson Nano with CUDA and distributed computing for 3x faster response.</li>
         </ul>
         <div class="tags"><span>ROS2</span><span>NAV2</span><span>CUDA</span><span>Jetson Nano</span></div>
         <div class="item-gallery">
@@ -550,15 +682,14 @@ footer span{color:var(--arc)}
     </div>
 
     <div class="item panel rv">
-      <div class="when">09/2023 — 01/2024</div>
+      <div class="when">09/2023 to 01/2024</div>
       <div>
         <h3>Research Lead</h3>
-        <div class="org">NASA L'SPACE Program</div>
+        <div class="org">NASA L'SPACE Program · Remote</div>
         <div class="item-body">
           <div>
             <ul>
-              <li>Led a research team on commercializing RFID technology for space logistics.</li>
-              <li>Produced CAD in Siemens NX for system modeling and prototype planning.</li>
+              <li>Led research on commercializing RFID technology for space logistics. Produced CAD models in Siemens NX.</li>
             </ul>
             <div class="tags"><span>Siemens NX</span><span>RFID</span><span>Systems research</span></div>
           </div>
@@ -571,13 +702,14 @@ footer span{color:var(--arc)}
     </div>
 
     <div class="item panel rv">
-      <div class="when">08/2022 — 08/2023</div>
+      <div class="when">2022 to 2023</div>
       <div>
-        <h3>Avionics Development, Rocket Project</h3>
+        <h3>Electrical Engineer, Amateur Rocketry</h3>
         <div class="org">Squad of Change Makers · Nepal</div>
         <ul>
-          <li>Designed Arduino-based avionics for an amateur rocket with IMU, barometric sensing, and SD logging.</li>
-          <li>Implemented the parachute release mechanism and flight-parameter data acquisition.</li>
+          <li>Owned the full avionics stack, hardware to firmware, for Nepal's first amateur rocket. Built at age 17.</li>
+          <li>Integrated IMU and barometric altitude tracking, with onboard SD logging across the full flight profile.</li>
+          <li>Programmed automatic parachute deployment, triggered by freefall detection.</li>
         </ul>
         <div class="tags"><span>Arduino</span><span>IMU</span><span>Sensor fusion</span><span>PCB</span></div>
       </div>
@@ -596,17 +728,20 @@ footer span{color:var(--arc)}
     <div class="pub">
       <div class="yr">2026</div>
       <p><a href="https://ieeexplore.ieee.org/abstract/document/11681797" target="_blank" rel="noopener">A Novel Design of Two DoFs Soft Pneumatic Wrist Exoskeleton for Rehabilitation</a>
-        <small>IEEE Xplore · Co-author</small></p>
+        <span class="authors"><b>S. Neupane</b>, V. Erel, I. Singh, A. Palomino, and M. B. J. Wijesundara</span>
+        <small><em class="lead">First author</em> · Proc. 11th IEEE RAS/EMBS Int. Conf. Biomedical Robotics and Biomechatronics (BioRob), 2026 · pp. 489 to 494 · <a class="doi" href="https://doi.org/10.1109/BioRob66782.2026.11681797" target="_blank" rel="noopener">doi:10.1109/BioRob66782.2026.11681797</a></small></p>
     </div>
     <div class="pub">
       <div class="yr">2025</div>
       <p><a href="https://ieeexplore.ieee.org/document/11077558" target="_blank" rel="noopener">Experimental Data-Driven Angular Velocity Control for a Soft Pneumatic Wrist Exoskeleton for Motion Assistance in Rehabilitation</a>
-        <small>IEEE Xplore · Co-author</small></p>
+        <span class="authors"><b>S. Neupane</b>, I. Singh, B. Bruzek, T. Ridremont, R. Merzouki, and M. B. J. Wijesundara</span>
+        <small><em class="lead">First author</em> · Proc. 6th Int. Conf. Artificial Intelligence, Robotics and Control (AIRC), 2025 · pp. 153 to 158 · <a class="doi" href="https://doi.org/10.1109/AIRC64931.2025.11077558" target="_blank" rel="noopener">doi:10.1109/AIRC64931.2025.11077558</a></small></p>
     </div>
     <div class="pub">
       <div class="yr">2025</div>
       <p><a href="https://ieeexplore.ieee.org/document/11077507" target="_blank" rel="noopener">Learning-based Approach to Assist Occupational Workers using Soft Pneumatic Wrist Exoskeleton</a>
-        <small>IEEE Xplore · Co-author</small></p>
+        <span class="authors">I. Singh, D. C. Ealapolu, K. Upreti, <b>S. Neupane</b>, and M. B. J. Wijesundara</span>
+        <small>Co-author · Proc. 6th Int. Conf. Artificial Intelligence, Robotics and Control (AIRC), 2025 · pp. 186 to 193 · <a class="doi" href="https://doi.org/10.1109/AIRC64931.2025.11077507" target="_blank" rel="noopener">doi:10.1109/AIRC64931.2025.11077507</a></small></p>
     </div>
   </div>
 </section>
@@ -651,6 +786,12 @@ footer span{color:var(--arc)}
       <div class="mono">Space Teams University · 2025</div>
     </div>
   </div>
+  <div class="honors rv">
+    <span class="mono">// More honors</span>
+    <div class="honor"><div class="yr">2026</div><p><b>Winner, HopHacks</b> Johns Hopkins University, for <a href="#iron-glove">Iron Glove</a></p></div>
+    <div class="honor"><div class="yr">2023 to 2027</div><p><b>Undergraduate merit scholarships</b> Totaling nearly $100,000</p></div>
+    <div class="honor"><div class="yr">2023</div><p><b>Finalist, National Astronomy Olympiad</b> Nepal</p></div>
+  </div>
 </section>
 
 <section id="now" class="wrap">
@@ -665,19 +806,19 @@ footer span{color:var(--arc)}
     <article class="project panel rv">
       <div class="phead"><span class="pid">WIP-01</span><span>Rookie 23</span><span class="status live">CAD rev D · Simulation stage</span></div>
       <div class="pbody">
-        <span class="kicker mono">Independent design · Humanoid robotics · Rookie Lab</span>
+        <span class="kicker mono">Independent design · Humanoid robotics · Rookie Lab · Since May 2026</span>
         <h3>Rookie 23</h3>
-        <p>A 1015 mm, 23 DOF humanoid designed around <b>rope capstan joints</b>, with a full bill of materials of $1,738.79 against a $2,000 target. Each leg joint is driven by a 5010 outrunner motor through a 3:1 GT2 belt and a printed rope drum, for 18:1 to 27:1 reduction with no gearbox. The waist and arms use eleven ST3215 bus servos.</p>
-        <p>Six dual FOC drivers run the twelve leg motors over CAN from an STM32F407, with a Raspberry Pi 5 on top, a BNO085 IMU at the waist axis, a 6S pack low in the chest, and an e-stop that cuts the driver enable line. The assembly has 226 parts, 53 of them printed in PETG and PETG-CF.</p>
+        <p>A 1015 mm, 23 DoF humanoid designed around <b>rope capstan joints</b>, with a full bill of materials of $1,738.79 against a $2,000 target. Each leg joint is driven by a 5010 outrunner motor through a 3:1 GT2 belt and a printed rope drum, for 18:1 to 27:1 reduction with no gearbox. The waist and arms use eleven ST3215 bus servos.</p>
+        <p>Six dual FOC drivers run the twelve leg motors over CAN from an STM32F407, with a Raspberry Pi 5 on top, a BNO085 IMU at the waist axis, a 6S pack low in the chest, and an e-stop that cuts the driver enable line. The assembly has 226 parts, 53 of them printed in PETG and PETG-CF. I'm also developing a custom field oriented control BLDC joint driver on STM32.</p>
         <p>The design comes out of Rookie Lab, a simulation pipeline that sweeps motors, transmissions, and capstan ratios through MuJoCo leg tests (squat, hold, drop, jump) against fixed pass gates, so the hardware is proven in simulation before anything is bought.</p>
         <p class="note">Honest status: rev D passed its gates in simulation only, and nothing is bench tested yet. Open issues: the shoulder sees about 57% of servo stall, above my 50% rule, and the knee stops near 80° of bend.</p>
         <div class="specs">
           <div><b>1015 mm</b><span>Height</span></div>
-          <div><b>23</b><span>DOF</span></div>
+          <div><b>23</b><span>DoF</span></div>
           <div><b>7.9 kg</b><span>Mass, est.</span></div>
           <div><b>$1,739</b><span>Parts BOM</span></div>
         </div>
-        <div class="tags"><span>CAD</span><span>MuJoCo</span><span>Rope capstan</span><span>FOC</span><span>CAN bus</span><span>STM32F407</span><span>Raspberry Pi 5</span><span>three.js</span></div>
+        <div class="tags"><span>CadQuery</span><span>MuJoCo</span><span>Rope capstan</span><span>FOC</span><span>CAN bus</span><span>STM32F407</span><span>Raspberry Pi 5</span><span>three.js</span></div>
         <a class="plink" href="https://ersuyognp.github.io/Rookie_Robot/" target="_blank" rel="noopener">Open the 3D model</a>
         <a class="plink" href="https://github.com/erSuyognp/Rookie_Robot" target="_blank" rel="noopener">View on GitHub</a>
       </div>
@@ -699,40 +840,40 @@ footer span{color:var(--arc)}
     </article>
 
     <article class="project panel rv">
-      <div class="phead"><span class="pid">WIP-02</span><span>17 DOF Humanoid</span><span class="status live">Phase 0 · Hardware bring up</span></div>
+      <div class="phead"><span class="pid">WIP-02</span><span>17 DoF Humanoid</span><span class="status live">Built · Real time control on STM32</span></div>
       <div class="pbody">
-        <span class="kicker mono">Independent build · Legged robotics · Since Fall 2026</span>
-        <h3>17 DOF Bipedal Humanoid</h3>
+        <span class="kicker mono">Independent build · Legged robotics · Since May 2026</span>
+        <h3>17 DoF Bipedal Humanoid</h3>
         <p>A bipedal humanoid built from 17 hobby servos, with the kinematics, gait engine, and balance control written from scratch. The goal is a robot that walks continuously, turns, and recovers from a push, documented end to end.</p>
-        <p>Each leg has six joints. The three hip axes meet at one point and the two ankle axes meet at another, so I derived the inverse kinematics in <b>closed form, with no kinematics libraries</b>. Next, every solution gets a round trip check through forward kinematics across thousands of random poses, which is also what pins down the sign conventions once the servos are mounted.</p>
-        <p>The design splits the work across two brains. A Raspberry Pi 4 handles kinematics and gait. An STM32F407 will run the real time layer: PWM for all 17 servos straight from its hardware timers instead of an I2C driver board, plus a BNO085 IMU and four force sensors per foot for the balance loop.</p>
+        <p>Each leg has six joints. The three hip axes meet at one point and the two ankle axes meet at another, so I derived the inverse kinematics in <b>closed form, with no kinematics libraries</b>.</p>
+        <p>The design splits the work across two brains. An STM32F407 runs all the real time control. It drives all 17 servos with PWM from its hardware timers, with no I2C driver board. It also runs forward and inverse kinematics, gait generation, and closed loop balance. A Raspberry Pi 5 sits on top. I ran a reinforcement learning policy on it, layered over the low level controller. The balance loop is designed around a BNO085 IMU and four force sensors per foot.</p>
         <div class="specs">
           <div><b>17</b><span>Servos</span></div>
           <div><b>12</b><span>Leg joints</span></div>
           <div><b>2</b><span>Controllers</span></div>
           <div><b>6.0 V</b><span>Servo rail</span></div>
         </div>
-        <div class="trk mono">Roadmap · now in phase 0</div>
+        <div class="trk mono">Roadmap · lit stages are built</div>
         <ol class="track">
           <li class="on"><b>0</b>Bring up</li>
-          <li><b>1</b>Kinematics</li>
-          <li><b>2</b>Gait</li>
-          <li><b>3</b>Balance</li>
+          <li class="on"><b>1</b>Kinematics</li>
+          <li class="on"><b>2</b>Gait</li>
+          <li class="on"><b>3</b>Balance</li>
           <li><b>4</b>Vision</li>
-          <li><b>5</b>RL policy</li>
+          <li class="on"><b>5</b>RL policy</li>
         </ol>
-        <p class="note">Where it stands: the bench supply is verified at 6.05 V, the first servo moves from code, and the IK is derived on paper. First lesson learned: a servo sat idle at 0.007 A until the Pi and the supply shared a ground.</p>
-        <div class="tags"><span>Raspberry Pi 4</span><span>STM32F407</span><span>Embedded C</span><span>Python</span><span>Inverse kinematics</span><span>BNO085 IMU</span><span>MG996R + MG995</span></div>
+        <p class="note">Where it stands: all 17 servos run from the STM32, with kinematics, gait, and balance in the loop. A reinforcement learning policy has run on the Pi on top of it. First lesson learned: a servo sat idle at 0.007 A until the Pi and the supply shared a ground.</p>
+        <div class="tags"><span>STM32F407</span><span>Embedded C</span><span>Raspberry Pi 5</span><span>Python</span><span>Inverse kinematics</span><span>Reinforcement learning</span><span>BNO085 IMU</span><span>MG996R + MG995</span></div>
       </div>
 
       <div class="pside">
         <div class="viewer">
           <div class="stage tall">
-            <img src="humanoid-assembled.jpg" alt="Photos of the humanoid build in progress">
+            <img src="humanoid-assembled.jpg" alt="Photos of the humanoid build">
           </div>
-          <p class="vcap">The assembled frame: all 17 servos mounted, wiring next. <a class="vfull" href="humanoid-assembled.jpg" target="_blank" rel="noopener">Full size</a></p>
+          <p class="vcap">The assembled frame with all 17 servos mounted. <a class="vfull" href="humanoid-assembled.jpg" target="_blank" rel="noopener">Full size</a></p>
           <div class="thumbs">
-            <button class="thumb is-on" data-src="humanoid-assembled.jpg" data-cap="The assembled frame: all 17 servos mounted, wiring next." aria-label="Assembled humanoid"><img src="humanoid-assembled.jpg" alt="" loading="lazy"></button>
+            <button class="thumb is-on" data-src="humanoid-assembled.jpg" data-cap="The assembled frame with all 17 servos mounted." aria-label="Assembled humanoid"><img src="humanoid-assembled.jpg" alt="" loading="lazy"></button>
             <button class="thumb" data-src="humanoid-brackets.jpg" data-cap="Servo brackets sorted by type, ready for the legs." aria-label="Servo brackets"><img src="humanoid-brackets.jpg" alt="" loading="lazy"></button>
             <button class="thumb" data-src="humanoid-servos.jpg" data-cap="Servos, horns, and hardware unpacked for assembly." aria-label="Servos and hardware"><img src="humanoid-servos.jpg" alt="" loading="lazy"></button>
           </div>
@@ -740,14 +881,14 @@ footer span{color:var(--arc)}
       </div>
     </article>
 
-    <article class="project panel rv">
-      <div class="phead"><span class="pid">WIP-03</span><span>Roof Inspection Drone</span><span class="status live">Senior design · Fall 2026</span></div>
+    <article class="project panel rv" id="drone">
+      <div class="phead"><span class="pid">WIP-03</span><span>Roof Inspection Drone</span><span class="status live">Flying · Senior design</span></div>
       <div class="pbody">
-        <span class="kicker mono">Senior design · Sponsored by State Farm · EE + CS team</span>
-        <h3>Roof Damage Detection Drone</h3>
-        <p>My senior design project, sponsored by State Farm: an AI model that finds roof damage in aerial images, and an autonomous drone to fly the inspection. I'm on the EE side, which designs, builds, and tests the drone from scratch.</p>
+        <span class="kicker mono">Senior design · Sponsored by State Farm · EE + CS team · Since Aug 2026</span>
+        <h3>Autonomous Roof Inspection Drone</h3>
+        <p>My senior design project, sponsored by State Farm. An AI model finds roof damage in aerial images, and an autonomous drone flies the inspection. I lead the EE side of the team. We are building an autonomous Holybro X650 drone on a Pixhawk 6X running ArduPilot. A SIYI gimbal captures perpendicular roof images for the damage detection model.</p>
         <div class="split">
-          <div class="me"><b>EE · my side</b><span>Design, build, and test an autonomous drone from scratch.</span></div>
+          <div class="me"><b>EE · I lead this side</b><span>Build and test the autonomous drone. Own the schedule, bill of materials, and budget. Develop autonomous gimbal camera control.</span></div>
           <div><b>CS</b><span>Improve the existing damage model's accuracy, robustness, and evaluation framework.</span></div>
         </div>
         <p>This semester's target is <b>at least 85% accuracy on a held out test set</b>. The drone budget is about $3,000, expandable at the professor's discretion. The team already owns two 4S and two 6S batteries, and everything else is bought new.</p>
@@ -758,17 +899,19 @@ footer span{color:var(--arc)}
           <div><b>EE + CS</b><span>Team split</span></div>
         </div>
         <p class="note">UTA sponsors: David Wetz and Alex Johnston.</p>
-        <div class="tags"><span>Autonomous flight</span><span>Multirotor design</span><span>Power systems</span><span>Computer vision</span><span>Senior design</span></div>
+        <div class="tags"><span>Holybro X650</span><span>Pixhawk 6X</span><span>ArduPilot</span><span>SIYI gimbal</span><span>Autonomous flight</span><span>Multirotor design</span><span>Power systems</span><span>Computer vision</span><span>Senior design</span></div>
       </div>
 
       <div class="pside">
         <div class="viewer">
           <div class="stage tall">
-            <img src="drone-frame.jpg" alt="Photos of the inspection drone during assembly">
+            <img src="drone-frame.jpg" alt="Photos of the inspection drone during assembly" hidden>
+            <video src="drone-flight.mp4" poster="drone-flight-poster.jpg" controls playsinline preload="none" aria-label="Night flight of the roof inspection drone"></video>
           </div>
-          <p class="vcap">The airframe on the lab bench with all four motors mounted. <a class="vfull" href="drone-frame.jpg" target="_blank" rel="noopener">Full size</a></p>
+          <p class="vcap">Night flight over a field: takeoff, about 45 seconds in the air, and landing. Arm lights on. <a class="vfull" href="drone-flight.mp4" target="_blank" rel="noopener">Full size</a></p>
           <div class="thumbs">
-            <button class="thumb is-on" data-src="drone-frame.jpg" data-cap="The airframe on the lab bench with all four motors mounted." aria-label="Assembled airframe"><img src="drone-frame.jpg" alt="" loading="lazy"></button>
+            <button class="thumb is-on" data-video="1" data-src="drone-flight.mp4" data-cap="Night flight over a field: takeoff, about 45 seconds in the air, and landing. Arm lights on." aria-label="Flight test video"><img src="drone-flight-poster.jpg" alt="" loading="lazy"><span class="play">▶</span></button>
+            <button class="thumb" data-src="drone-frame.jpg" data-cap="The airframe on the lab bench with all four motors mounted." aria-label="Assembled airframe"><img src="drone-frame.jpg" alt="" loading="lazy"></button>
             <button class="thumb" data-src="drone-top.jpg" data-cap="Top down during assembly, with a level on the center plate." aria-label="Top view during assembly"><img src="drone-top.jpg" alt="" loading="lazy"></button>
           </div>
         </div>
@@ -789,16 +932,17 @@ footer span{color:var(--arc)}
     <article class="project panel rv">
       <div class="phead"><span class="pid">PRJ-01</span><span>Haptic Focus Assistant</span><span class="status">Demoed · Hardware built</span></div>
       <div class="pbody">
-        <span class="kicker mono">Wearable hardware · EE 3240 Junior Design</span>
+        <span class="kicker mono">Wearable hardware · EE 3240 Junior Design · Jan to May 2026</span>
         <h3>Haptic Focus Assistant</h3>
-        <p>A BLE wrist wearable that interrupts phone distraction with a buzz instead of a block. App blockers are rigid and easy to bypass; this takes the opposite approach — a Kotlin Android app watches foreground app usage through <code>UsageStatsManager</code>, and the moment a flagged app opens it fires a BLE GATT write to the band, which answers with a 4&nbsp;kHz siren, a pulsing coin motor, and a blinking red LED. You feel the habit instead of being locked out of it.</p>
+        <p>A BLE wrist wearable that interrupts phone distraction with a buzz instead of a block. App blockers are rigid and easy to bypass; this takes the opposite approach — a Kotlin Android app watches foreground app usage through <code>UsageStatsManager</code>, and the moment a flagged app opens it fires a BLE GATT write to the band, which answers with a 4&nbsp;kHz siren, a pulsing coin motor, and a blinking red LED. You feel the habit instead of being locked out of it. Across three user studies it cut average daily screen time from roughly 8 hours to 3 hours.</p>
         <p>On the wearable side, a XIAO ESP32-C3 runs a four-state machine — idle, connected, alerting, cooldown — driving an ERM coin motor through a 2N2222 BJT and a piezo buzzer in push-pull off two GPIO pins. Two problems shaped the final design: the BS170 MOSFET I specified first wouldn't saturate at a 3.3&nbsp;V gate, so the motor heated without turning until I swapped in the BJT; and the blue LED channel had to be dropped from firmware because D0 sits on an ESP32-C3 strapping pin that's pulled high during boot. Driving the buzzer push-pull doubled the swing to 6.6&nbsp;Vpp without adding a driver transistor at all.</p>
-        <div class="role">Team lead &amp; embedded systems engineer — firmware and BLE, on a three-person team</div>
-        <div class="specs">
+        <div class="role">Team lead, team of three. Owned the schematic, firmware state machine, power regulation, and motor driver.</div>
+        <div class="specs fill">
           <div><b>BLE 5.0</b><span>Custom GATT</span></div>
           <div><b>46×34</b><span>mm 2-layer PCB</span></div>
           <div><b>17</b><span>Components</span></div>
           <div><b>4 kHz</b><span>Alert tone</span></div>
+          <div><b>8 h to 3 h</b><span>Average daily screen time</span></div>
         </div>
         <div class="tags"><span>C++ / Arduino</span><span>Kotlin</span><span>ESP32-C3</span><span>BLE GATT</span><span>KiCad</span><span>PCB milling</span></div>
         <p class="note">Board captured in KiCad 10.0 and milled in-house on the UTA EE lab's Bantam Tools mill — remilled twice to correct header drill sizing and a button footprint. The 3D-printed enclosure was finished but the internal cavity wouldn't take the full PCB, battery, and charger stack, so it was demoed bare. That's the first thing I'd redo.</p>
@@ -824,10 +968,10 @@ footer span{color:var(--arc)}
       </div>
     </article>
 
-    <article class="project panel rv">
+    <article class="project panel rv" id="iron-glove">
       <div class="phead"><span class="pid">PRJ-02</span><span>Iron Glove</span><span class="status win">HopHacks 2026 · Winner</span></div>
       <div class="pbody">
-        <span class="kicker mono">Hackathon · CesiumJS / SpacetimeDB</span>
+        <span class="kicker mono">Hackathon · CesiumJS / SpacetimeDB · Sep 2026</span>
         <h3>Iron Glove</h3>
         <div class="role">★ HopHacks 2026 · Winner</div>
         <p>A multiplayer Iron Man flight game rendered over the real JHU Homewood campus in CesiumJS with Google Photorealistic 3D Tiles. You fly the suit with full six-axis controls — thrust and brake, yaw, climb and dive, barrel rolls, and boost — while real buildings and terrain stop the suit cold and a <b>PULL UP</b> warning flashes below ~45&nbsp;m. Let go of everything and it hovers in place.</p>
@@ -876,7 +1020,7 @@ footer span{color:var(--arc)}
     <article class="project panel rv">
       <div class="phead"><span class="pid">PRJ-03</span><span>Buddy</span><span class="status dev">HackRice 16</span></div>
       <div class="pbody">
-        <span class="kicker mono">Hackathon · Python / ML / embedded · HackRice 16</span>
+        <span class="kicker mono">Hackathon · Python / ML / embedded · HackRice 16 · Sep 2026</span>
         <h3>Buddy</h3>
         <p>An AI productivity mentor that watches what you are actually doing, decides when you have drifted, and says something about it out loud. A blocklist can't tell a linear-algebra lecture on YouTube from sketch comedy on the same site, so people just disable it. Buddy classifies the <b>content</b> instead: its model learned that the word <code>lecture</code> outweighs the domain <code>youtube</code>, so on one page it stays quiet and on the other it speaks up. It never sees your screen — only the domain and the tab title.</p>
         <p>A Chrome extension turns browsing into focus sessions and heartbeats them to a FastAPI engine, which vectorizes each with TF-IDF and scores it with logistic regression into a productivity probability. That moves a time-weighted 0-to-1 score whose trend streams to MATLAB, which returns a nudge level; Gemini writes the line, ElevenLabs voices it, and an ESP32-S3 watch polls every two seconds and plays it.</p>
@@ -932,7 +1076,7 @@ footer span{color:var(--arc)}
     <article class="project panel rv">
       <div class="phead"><span class="pid">PRJ-04</span><span>SpeedMart</span><span class="status dev">HackGT 13 · Solo build</span></div>
       <div class="pbody">
-        <span class="kicker mono">Hackathon · Computer vision / embedded · HackGT 13</span>
+        <span class="kicker mono">Hackathon · Computer vision / embedded · HackGT 13 · Sep 2026</span>
         <h3>SpeedMart</h3>
         <p>A grab-and-go store I built solo at HackGT 13. Tap your phone to walk in, take what you want off the shelf, and it appears in your phone cart in about a second. Put it back and it disappears. The only thing you ever do on purpose is approve the charge, with Face ID.</p>
         <p>I labeled shelf photos in Roboflow and trained a YOLO model in Google Colab to recognize the five products. A vision worker runs it on an overhead camera feed, waits for the shelf to settle, and posts stable counts per bay to a FastAPI backend. The backend never counts pick-up and put-back events. It <b>recomputes the cart</b> from what is missing on the shelf, so a dropped frame or a hovering hand can't leave a phantom item behind.</p>
@@ -973,7 +1117,7 @@ footer span{color:var(--arc)}
     <article class="project panel rv">
       <div class="phead"><span class="pid">PRJ-05</span><span>Jirani</span><span class="status dev">Hack-Nation · Solo build</span></div>
       <div class="pbody">
-        <span class="kicker mono">Hackathon · Edge ML + full stack · World Bank Youth Summit challenge</span>
+        <span class="kicker mono">Hackathon · Edge ML + full stack · World Bank Youth Summit challenge · Oct 2026</span>
         <h3>Jirani</h3>
         <p>An offline leaf check for smallholder coffee farmers who don't own a smartphone, built solo for Hack-Nation's 7th Global AI Hackathon (Challenge 04, Small AI for Development). A farmer lays three leaves on a printed card, the family smartphone checks them with no internet, and the result goes to her basic phone as one SMS with Kiswahili audio. "Jirani" means neighbor in Kiswahili.</p>
         <p>The model is a 1.04 MB MobileNetV3 running in the browser through onnxruntime-web, and it is built to <b>refuse</b>. It answers only when its calibrated confidence clears a threshold and at least two of the three leaves agree. Otherwise it says "Not sure. Ask a person. Do not spray." On the test set, that rule answered three checks in four, and every answer was right.</p>
@@ -1048,7 +1192,7 @@ footer span{color:var(--arc)}
     <article class="project panel rv">
       <div class="phead"><span class="pid">PRJ-06</span><span>FPGA Options Strategy Engine</span><span class="status dev">188 MHz Fmax · CI verified</span></div>
       <div class="pbody">
-        <span class="kicker mono">Digital design · SystemVerilog / Artix-7</span>
+        <span class="kicker mono">Digital design · SystemVerilog / Artix-7 · Since Jan 2026</span>
         <h3>FPGA Options Strategy Engine</h3>
         <p>A hardware options trading engine on an Artix-7, built to find out how much of a trading decision can be made in silicon before software ever sees the packet. A six-stage pipeline decodes a raw ITCH 5.0 market feed byte-serially, caches option legs, evaluates three spread strategies, clears six pre-trade risk checks, and emits an OUCH 4.2 order — <b>17 clock cycles tick-to-trade, about 90&nbsp;ns at a 188&nbsp;MHz Fmax</b>.</p>
         <p>Everything runs in integer fixed-point. Strategy evaluation compares option payoffs using a cross-multiplication identity so the design never instantiates a hardware divider, and a priority-encoder scheduler walks a dirty bitmap so only legs whose quotes actually moved get re-evaluated. The leg cache hashes ticker symbols with an XOR-rotate — plain byte-XOR collapsed almost every symbol into the same few buckets, because ASCII capital letters share their high bits.</p>
@@ -1103,7 +1247,7 @@ footer span{color:var(--arc)}
     <article class="project panel rv">
       <div class="phead"><span class="pid">PRJ-07</span><span>Spark</span><span class="status">Live · Cloudflare Workers</span></div>
       <div class="pbody">
-        <span class="kicker mono">Full stack · Cloudflare Workers</span>
+        <span class="kicker mono">Full stack · Cloudflare Workers · 2026</span>
         <h3>Spark</h3>
         <p>Paste a course syllabus and Spark turns every topic into a question you can't stop thinking about, with the answer deliberately withheld until you commit to a guess. The idea came from two teachers: one who had us work out a building's height from its shadow before teaching any trigonometry, and one who asked whether a sealed room gets warmer or colder when you switch on an air conditioner, then refused to answer until the lecture was over. Nobody forgets a question they got wrong. Built for the PathFinder's Challenge.</p>
         <p>The engineering that makes it viable is the caching. Cards are keyed by <b>topic rather than by syllabus</b>, so two students whose documents are worded nothing alike but both cover the second law of thermodynamics share one generated card — and courses repeat enormously. Parsing runs on a cheap model, since stripping office hours and grading policy is mechanical; the cards themselves run on a stronger one, because specificity is the entire product. A full eight-topic syllabus costs $0.17, measured against the live API rather than estimated.</p>
@@ -1153,7 +1297,7 @@ footer span{color:var(--arc)}
     <article class="project panel rv">
       <div class="phead"><span class="pid">PRJ-08</span><span>Biased Coin Desk</span><span class="status">Live simulator</span></div>
       <div class="pbody">
-        <span class="kicker mono">Interactive simulation · Web</span>
+        <span class="kicker mono">Interactive simulation · Web · 2026</span>
         <h3>Biased Coin Desk</h3>
         <p>A Kelly criterion sandbox built on the Haghani &amp; Dewey experiment: 61 finance students were each given $25 and a coin weighted 60% toward heads. About a third of them still went broke. The edge was never the problem — the bet sizing was.</p>
         <p>The simulator lets you flip that coin under six sizing strategies — full, half, and quarter Kelly, fixed fraction, fixed dollar, and martingale — while tracking bankroll, rolling volatility, drawdown, and losing streaks in real time. I extended the original study with variable risk-to-reward ratios, a calendar time axis, and a thousand-lifetime Monte Carlo run that shows how often each strategy ends in ruin.</p>
@@ -1180,6 +1324,75 @@ footer span{color:var(--arc)}
       </div>
     </article>
   </div>
+
+  <div class="more">
+    <div class="tl-group mono rv">Machine learning and software</div>
+    <div class="mini-grid">
+      <article class="mini panel rv">
+        <div class="mhead"><span>Local LLM pipeline</span><span>Oct 2026</span></div>
+        <h3>Edge LLM Plant Fault Assistant</h3>
+        <p>A fully local pipeline. Machine fault events arrive over MQTT. A local Llama 3.2 3B model returns an operator tip. I benchmarked quantization on an RTX 5060 laptop. 4 bit was 27% faster and used 41% less memory than 8 bit. A full tip takes 0.64 s, with 43 ms to first token.</p>
+        <div class="tags"><span>Docker</span><span>MQTT</span><span>Ollama</span><span>Python</span></div>
+      </article>
+      <article class="mini panel rv">
+        <div class="mhead"><span>Trading research</span><span>Oct 2026</span></div>
+        <h3>Futures Strategy Research Pipeline</h3>
+        <p>A research pipeline that encodes discretionary trading setups as detectors. It tests them on NQ and ES futures. The tests are event studies against matched random entries, plus walk forward backtests. Decision rules are fixed before results. No setup has shown a statistically significant edge to date.</p>
+        <div class="tags"><span>Python</span><span>Bootstrap statistics</span></div>
+      </article>
+      <article class="mini panel rv">
+        <div class="mhead"><span>Educational game</span><span>Oct 2026</span></div>
+        <h3>Livewire</h3>
+        <p>A locked sandbox desktop game that teaches DC circuits to 10th grade students. Players restore power to a city by building circuits. A guardrailed tutor gives Socratic hints and never the answer.</p>
+        <div class="tags"><span>Electron</span><span>TypeScript</span><span>Phaser 3</span><span>Claude API</span></div>
+      </article>
+    </div>
+
+    <div class="tl-group mono rv">Hackathons</div>
+    <p class="more-note">Six more from fall 2026. Jirani, Iron Glove, SpeedMart, and Buddy have full write-ups above.</p>
+    <div class="mini-grid">
+      <article class="mini panel rv">
+        <div class="mhead"><span>HackPrinceton Fall 2026 · CoStar track</span><span>Nov 2026</span></div>
+        <h3>Grand Property Auto</h3>
+        <p>A browser driving game over a real neighborhood rebuilt from aerial data. Buyers pull up to listed homes, enter the real 3D tour, and search by voice. Routes follow streets with no road data. The game finds them by weighting asphalt pixels in the aerial image.</p>
+        <div class="tags"><span>Three.js</span><span>Speech</span><span>LLM</span></div>
+        <a class="plink" href="https://github.com/erSuyognp/Grand-Property-Auto" target="_blank" rel="noopener">View on GitHub</a>
+      </article>
+      <article class="mini panel rv">
+        <div class="mhead"><span>MakeCU · Healthcare track</span><span>Nov 2026</span></div>
+        <h3>CareBot</h3>
+        <p>A pan tilt robot that tracks an older adult living alone. It detects falls and stillness from 17 body keypoints. It checks in by voice and alerts nearby volunteer neighbors, family, and 911. A code built fact sheet limits the 911 agent to what the robot actually saw and heard.</p>
+        <div class="tags"><span>Raspberry Pi 5</span><span>Pose estimation</span><span>Claude API</span></div>
+        <a class="plink" href="https://github.com/erSuyognp/CareBot" target="_blank" rel="noopener">View on GitHub</a>
+      </article>
+      <article class="mini panel rv">
+        <div class="mhead"><span>ScienceClaw Hackathon · MIT Media Lab</span><span>Oct 2026</span></div>
+        <h3>BodyScout</h3>
+        <p>A robot arm, built in MuJoCo, that discovers its own body model through self exploration. It recovers control after simulated damage. A swarm of software agents coordinates it.</p>
+        <div class="tags"><span>MuJoCo</span><span>Self exploration</span><span>Agent swarm</span></div>
+        <a class="plink" href="https://github.com/erSuyognp/bodyscout" target="_blank" rel="noopener">View on GitHub</a>
+      </article>
+      <article class="mini panel rv">
+        <div class="mhead"><span>Cal Hacks 13.0</span><span>Oct 2026</span></div>
+        <h3>WattWise</h3>
+        <p>A system that keeps a restaurant's electricity peak under a cap without stopping service. I built the backend: the runtime clock, the API, the Convex store, and the ESP32 bridge. It also includes Fetch.ai context agents for weather, prices, and events. Claude picks among engine evaluated options only when no in rules move holds the cap.</p>
+        <div class="tags"><span>FastAPI</span><span>Fetch.ai</span><span>Convex</span><span>ESP32</span><span>Claude API</span></div>
+        <a class="plink" href="https://github.com/erSuyognp/WattWise" target="_blank" rel="noopener">View on GitHub</a>
+      </article>
+      <article class="mini panel rv">
+        <div class="mhead"><span>MHacks 2026</span><span>Oct 2026</span></div>
+        <h3>Crop Doctor</h3>
+        <p>A field sensor and camera node that diagnoses plant disease. It calls the farmer with a voice diagnosis.</p>
+        <div class="tags"><span>Sensor node</span><span>Camera</span><span>Voice diagnosis</span></div>
+      </article>
+      <article class="mini panel rv">
+        <div class="mhead"><span>Amazon Developer Hackathon</span><span>Oct 2026</span></div>
+        <h3>Donna</h3>
+        <p>A personal AI assistant on the Bee wearable. It listens to everyday requests and carries out online tasks.</p>
+        <div class="tags"><span>Bee wearable</span><span>AI assistant</span></div>
+      </article>
+    </div>
+  </div>
 </section>
 
 <section id="skills" class="wrap">
@@ -1191,24 +1404,21 @@ footer span{color:var(--arc)}
   </div>
   <div class="skills rv">
     <div class="skillcol panel">
-      <h3>Embedded &amp; Control<span>MOD 01</span></h3>
-      <ul><li>C / C++</li><li>Python</li><li>Kotlin (Android)</li><li>ESP32 / ESP32-C3</li><li>Arduino IDE</li><li>BLE &amp; GATT services</li><li>Control algorithm design</li></ul>
+      <h3>Languages<span>MOD 01</span></h3>
+      <ul><li>C</li><li>C++</li><li>Python</li><li>SystemVerilog</li><li>MATLAB</li><li>JavaScript / TypeScript</li><li>Kotlin</li></ul>
     </div>
     <div class="skillcol panel">
-      <h3>Modeling &amp; Simulation<span>MOD 02</span></h3>
-      <ul><li>MATLAB / Simulink</li><li>SOLIDWORKS</li><li>Siemens NX</li><li>Multisim</li><li>NI LabVIEW</li></ul>
+      <h3>Embedded<span>MOD 02</span></h3>
+      <ul><li>STM32</li><li>ESP32</li><li>Arduino</li><li>Jetson Nano</li><li>Raspberry Pi</li><li>Pixhawk / ArduPilot</li><li>FPGA (Artix-7)</li></ul>
+      <div class="tags"><span>SPI</span><span>I2C</span><span>CAN</span><span>PWM</span><span>BLE</span><span>MQTT</span></div>
     </div>
     <div class="skillcol panel">
-      <h3>Robotics &amp; Compute<span>MOD 03</span></h3>
-      <ul><li>ROS / ROS2</li><li>NAV2</li><li>CUDA</li><li>Jetson Nano</li><li>Computer vision (YOLO)</li></ul>
+      <h3>Robotics and ML<span>MOD 03</span></h3>
+      <ul><li>MATLAB / Simulink</li><li>ROS2</li><li>NAV2</li><li>MuJoCo</li><li>Isaac Lab</li><li>Stable Baselines3</li><li>PyTorch</li><li>YOLO</li><li>CUDA</li></ul>
     </div>
     <div class="skillcol panel">
-      <h3>Digital Design &amp; HDL<span>MOD 04</span></h3>
-      <ul><li>SystemVerilog</li><li>Vivado</li><li>Verilator</li><li>cocotb</li><li>FPGA pipelining &amp; timing closure</li><li>AXI-Stream</li></ul>
-    </div>
-    <div class="skillcol panel">
-      <h3>Hardware &amp; Fabrication<span>MOD 05</span></h3>
-      <ul><li>Circuit design</li><li>KiCad &amp; PCB layout</li><li>PCB milling</li><li>Soldering &amp; rework</li><li>3D printing</li><li>Sensor integration</li><li>Pneumatic actuators</li></ul>
+      <h3>Design and Tools<span>MOD 04</span></h3>
+      <ul><li>KiCad</li><li>Multisim</li><li>NI LabVIEW</li><li>SOLIDWORKS</li><li>Siemens NX</li><li>CadQuery</li><li>Vivado</li><li>Verilator</li><li>Docker</li><li>Git</li></ul>
     </div>
   </div>
 </section>
